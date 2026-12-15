@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerConnect AI</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<div id="auth" class="auth-layout">
+  <div class="auth-intro">
+    <div class="brand"><span class="brand-icon">C</span> CareerConnect <small>AI</small></div>
+    <div class="auth-copy"><span class="eyebrow">YOUR NEXT STEP</span><h1>Build a career that fits you.</h1><p>Understand your skills, find relevant opportunities, and plan your next move with confidence.</p><div class="auth-feature"><span>01</span> Discover your skill strengths</div><div class="auth-feature"><span>02</span> Compare real job descriptions</div><div class="auth-feature"><span>03</span> Track your career progress</div></div>
+    <p class="auth-footer">CareerConnect AI · Career guidance prototype</p>
+  </div>
+  <main class="auth-right"><div class="auth-card">
+    <div class="mobile-brand brand"><span class="brand-icon">C</span> CareerConnect AI</div>
+    <h2 id="auth-title">Welcome back</h2><p id="auth-subtitle" class="muted">Sign in to your career workspace.</p>
+    <form id="auth-form">
+      <label for="auth-email">Email address</label><input id="auth-email" type="email" placeholder="you@example.com" required autocomplete="email">
+      <label for="auth-password">Password</label><input id="auth-password" type="password" required maxlength="128" placeholder="Enter password" autocomplete="current-password">
+      <div id="auth-error" class="notice error" role="alert" hidden></div>
+      <button class="btn primary wide" id="auth-submit">Sign in</button>
+    </form>
+    <button class="btn secondary wide" id="demo-btn">Explore demo workspace</button>
+    <p class="auth-switch"><span id="auth-prompt">New to CareerConnect?</span> <button class="text-btn" id="auth-toggle">Create an account</button></p>
+    <p class="small muted">Local project: account and profile data are stored on the server running this application.</p>
+  </div></main>
+</div>
+<div class="app-layout" id="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-icon">C</span><span>CareerConnect<small> AI</small></span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="nav" aria-label="Workspace">
+      <button data-page="dashboard" class="nav-item active"><span aria-hidden="true">◫</span> Overview</button>
+      <button data-page="profile" class="nav-item"><span aria-hidden="true">◎</span> My profile</button>
+      <button data-page="resume" class="nav-item"><span aria-hidden="true">▤</span> Resume analyzer</button>
+      <button data-page="jobs" class="nav-item"><span aria-hidden="true">◇</span> Explore jobs</button>
+      <button data-page="compare" class="nav-item"><span aria-hidden="true">▣</span> Compare a job</button>
+      <button data-page="tracker" class="nav-item"><span aria-hidden="true">☷</span> Applications</button>
+      <button data-page="roadmap" class="nav-item"><span aria-hidden="true">↗</span> Career roadmap</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="privacy-note">Your resume content is processed without storing the original file.</div>
+      <button class="nav-item" id="theme-btn"><span aria-hidden="true">◐</span> Toggle theme</button>
+      <button class="nav-item" id="logout-btn"><span aria-hidden="true">↪</span> Sign out</button>
+    </div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar"><div class="top-left"><button class="icon-btn" id="menu-btn" aria-label="Toggle menu">☰</button><span id="breadcrumb">Overview</span></div><div class="account"><span class="account-avatar" id="avatar">C</span><div><strong id="header-name">Candidate</strong><small id="account-label"></small></div></div></header>
+    <div id="global-message" class="notice global" role="status" hidden></div>
+    <div class="content" id="content" tabindex="-1"></div>
+  </main>
+</div>
+<dialog id="dialog"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-btn" aria-label="Close details">×</button></div><div id="dialog-content"></div></dialog>
+</body>
+</html>
